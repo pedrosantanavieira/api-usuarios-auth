@@ -5,6 +5,9 @@ const usuarioRoutes = require("./routes/usuarioRoutes");
 
 app.use(express.json());
 app.use("/usuarios", usuarioRoutes);
+app.get("/health", (req, res) => {
+    res.json({ status: "ok" });
+});
 
 if (require.main === module) {
     app.listen(3000, () => {
