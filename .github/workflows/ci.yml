@@ -1,0 +1,26 @@
+name: CI - Testes Automatizados
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixando o código
+        uses: actions/checkout@v4
+
+      - name: Configurando o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalando dependências
+        run: npm install
+
+      - name: Rodando os testes
+        run: npm test
